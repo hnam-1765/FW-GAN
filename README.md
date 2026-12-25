@@ -1,5 +1,7 @@
 # FW-GAN: Frequency-Driven Handwriting Synthesis with Wave-Modulated MLP Generator
 
+[![Project Page](https://img.shields.io/badge/Project%20Page-FW--GAN-1a6157.svg)](https://hnam-1765.github.io/FW-GAN/)
+
 This repository contains the reference code and dataset for the paper:
 
 **[FW-GAN: Frequency-Driven Handwriting Synthesis with Wave-Modulated MLP Generator](https://www.sciencedirect.com/science/article/pii/S095741742503790X)**  
