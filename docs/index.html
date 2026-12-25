@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FW-GAN: Frequency-Driven Handwriting Synthesis with Wave-Modulated MLP Generator</title>
+<meta name="description" content="FW-GAN writes new text in a person’s handwriting from one real sample, in English and Vietnamese. Expert Systems with Applications, vol. 299.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="wrap top">
+  <h1><b>FW-GAN</b><span class="sr">: </span><span>Frequency-Driven Handwriting Synthesis with <span class="nb">Wave-Modulated</span> MLP Generator</span></h1>
+  <p class="authors"><span>Huynh Tong Dang Khoa</span> <span>Dang Hoai Nam</span> <span>Vo Nguyen Le Duy</span></p>
+  <p class="affil"><span>University of Information Technology</span> <span>Vietnam National University, Ho Chi Minh City</span> <span>RIKEN Center for Advanced Intelligence Project</span></p>
+  <p class="venue">Expert Systems with Applications, volume 299, 2026</p>
+  <ul class="links">
+    <li><a href="https://doi.org/10.1016/j.eswa.2025.130175"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="M3.5 1.75h5.75L12.75 5.25v9h-9.25zM9 2v3.5h3.5M5.75 8.5h4.5M5.75 11h4.5"/></svg>Paper</a></li>
+    <li><a href="https://arxiv.org/abs/2508.21040"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="M3.5 1.75h5.75L12.75 5.25v9h-9.25zM9 2v3.5h3.5M5.75 8.5h4.5M5.75 11h4.5"/></svg>arXiv</a></li>
+    <li><a href="https://github.com/DAIR-Group/FW-GAN"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></li>
+    <li><a href="https://huggingface.co/DAIR-Group/FW_GAN"><i aria-hidden="true">🤗</i>Hugging Face</a></li>
+  </ul>
+</header>
+
+<main>
+
+<section class="wrap teaser" aria-labelledby="t">
+  <h2 id="t">It learns a writer’s hand from one real sample, then writes new text</h2>
+  <div class="notes">
+      <figure class="note" style="--k:1.2">
+        <p class="tag">Real handwriting</p>
+        <div class="slip"><img src="img/ref-fox.png" width="514" height="39" alt="Real handwriting: his behaviour was not only boorish" style="--w:514;--k:0.8"></div>
+        <p class="tag ours">Written by FW-GAN</p>
+        <div class="words" role="img" aria-label="Generated handwriting: The quick brown fox jumps over the lazy dog">
+          <img src="img/fox-1.png" width="47" height="40" alt="" style="--w:47">
+          <img src="img/fox-2.png" width="77" height="40" alt="" style="--w:77">
+          <img src="img/fox-3.png" width="78" height="40" alt="" style="--w:78">
+          <img src="img/fox-4.png" width="49" height="40" alt="" style="--w:49">
+          <img src="img/fox-5.png" width="77" height="40" alt="" style="--w:77">
+          <img src="img/fox-6.png" width="63" height="40" alt="" style="--w:63">
+          <img src="img/fox-7.png" width="51" height="40" alt="" style="--w:51">
+          <img src="img/fox-8.png" width="62" height="40" alt="" style="--w:62">
+          <img src="img/fox-9.png" width="49" height="40" alt="" style="--w:49">
+        </div>
+        <figcaption><span>The quick brown fox jumps over the lazy dog</span></figcaption>
+      </figure>
+      <figure class="note" style="--k:0.93">
+        <p class="tag">Real handwriting</p>
+        <div class="slip"><img src="img/ref-history.png" width="721" height="42" alt="Real handwriting: she couldn’t remember what they had about" style="--w:721;--k:0.6"></div>
+        <p class="tag ours">Written by FW-GAN</p>
+        <div class="words" role="img" aria-label="Generated handwriting: History is written by the survivors but remembered by the dreamers">
+          <img src="img/history-1.png" width="89" height="34" alt="" style="--w:89">
+          <img src="img/history-2.png" width="31" height="34" alt="" style="--w:31">
+          <img src="img/history-3.png" width="91" height="34" alt="" style="--w:91">
+          <img src="img/history-4.png" width="31" height="34" alt="" style="--w:31">
+          <img src="img/history-5.png" width="42" height="34" alt="" style="--w:42">
+          <img src="img/history-6.png" width="115" height="34" alt="" style="--w:115">
+          <img src="img/history-7.png" width="42" height="34" alt="" style="--w:42">
+          <img src="img/history-8.png" width="127" height="34" alt="" style="--w:127">
+          <img src="img/history-9.png" width="31" height="34" alt="" style="--w:31">
+          <img src="img/history-10.png" width="42" height="34" alt="" style="--w:42">
+          <img src="img/history-11.png" width="103" height="34" alt="" style="--w:103">
+        </div>
+        <figcaption><span>History is written by the survivors but remembered by the dreamers</span></figcaption>
+      </figure>
+      <figure class="note" style="--k:1.4">
+        <p class="tag">Real handwriting</p>
+        <div class="slip"><img src="img/ref-tien.png" width="536" height="54" alt="Real handwriting: phóng sự điều tra rừng vẫn" style="--w:536;--k:0.72"></div>
+        <p class="tag ours">Written by FW-GAN</p>
+        <div class="words" role="img" aria-label="Generated handwriting: Tiên học lễ hậu học văn">
+          <img src="img/tien-1.png" width="87" height="52" alt="" style="--w:87">
+          <img src="img/tien-2.png" width="68" height="52" alt="" style="--w:68">
+          <img src="img/tien-3.png" width="48" height="52" alt="" style="--w:48">
+          <img src="img/tien-4.png" width="69" height="52" alt="" style="--w:69">
+          <img src="img/tien-5.png" width="69" height="52" alt="" style="--w:69">
+          <img src="img/tien-6.png" width="68" height="52" alt="" style="--w:68">
+        </div>
+        <figcaption><span lang="vi">Tiên học lễ hậu học văn</span> (Vietnamese)</figcaption>
+      </figure>
+      <figure class="note" style="--k:1.35">
+        <p class="tag">Real handwriting</p>
+        <div class="slip"><img src="img/ref-di.png" width="512" height="53" alt="Real handwriting: cũng may là toàn hôm đó" style="--w:512;--k:0.76"></div>
+        <p class="tag ours">Written by FW-GAN</p>
+        <div class="words" role="img" aria-label="Generated handwriting: Đi một ngày đàng học một sàng khôn">
+          <img src="img/di-1.png" width="41" height="42" alt="" style="--w:41">
+          <img src="img/di-2.png" width="54" height="42" alt="" style="--w:54">
+          <img src="img/di-3.png" width="68" height="42" alt="" style="--w:68">
+          <img src="img/di-4.png" width="70" height="42" alt="" style="--w:70">
+          <img src="img/di-5.png" width="53" height="42" alt="" style="--w:53">
+          <img src="img/di-6.png" width="54" height="42" alt="" style="--w:54">
+          <img src="img/di-7.png" width="70" height="42" alt="" style="--w:70">
+          <img src="img/di-8.png" width="70" height="42" alt="" style="--w:70">
+        </div>
+        <figcaption><span lang="vi">Đi một ngày đàng học một sàng khôn</span> (Vietnamese)</figcaption>
+      </figure>
+  </div>
+</section>
+
+<section class="wrap new" aria-label="Contributions">
+  <div><h3>Waves in the generator</h3><p>Wave-MLP blocks give each image region an amplitude and a phase, so distant strokes can influence each other.</p></div>
+  <div><h3>A second look at the edges</h3><p>A high-frequency discriminator checks wavelet detail and catches artifacts that the usual one might miss.</p></div>
+  <div><h3>Matching frequencies</h3><p>The Frequency Distribution Loss pulls the frequencies of generated handwriting toward those of real handwriting.</p></div>
+</section>
+
+<section class="wrap">
+  <h2>How it works</h2>
+  <p class="text">The style encoder E turns one real sample into a style code. The generator G combines that code with the target text and draws the word. During training, one discriminator judges the image and a second judges only its high frequencies. The recognizer R checks the text and the writer identifier W checks the style.</p>
+  <figure class="arch">
+    <div class="scroll" tabindex="0" role="region" aria-label="Architecture diagram, scrolls sideways on small screens">
+      <img src="architecture.png" width="3168" height="2140" alt="FW-GAN architecture. Top: a reference word passes through a shared backbone and the style encoder E, and the generator G combines the style code with the target text. Discriminators D and D HF judge the image and its high-frequency version, while R and W check text and writer. Bottom: training with L1 reconstruction and the Frequency Distribution Loss.">
+    </div>
+    <figcaption>Solid arrows show the forward pass, dashed arrows the training signals. <a href="architecture.png">Open full size</a></figcaption>
+  </figure>
+  <h3 class="mid">What the second discriminator sees</h3>
+  <div class="freq">
+    <figure><div><img src="img/ink-real.png" width="190" height="95" alt="The real word sang"><img src="img/edge-real.png" width="229" height="96" alt="High-frequency view of the real word: only stroke edges remain on grey"></div><figcaption>Real word and its high frequencies</figcaption></figure>
+    <figure><div><img src="img/ink-made.png" width="212" height="74" alt="The generated word trọng"><img src="img/edge-made.png" width="229" height="80" alt="High-frequency view of the generated word: only stroke edges remain on grey"></div><figcaption>Generated word and its high frequencies</figcaption></figure>
+  </div>
+  <p class="cap">A Haar wavelet transform keeps the sharp edges, stroke boundaries and fine contours of each word.</p>
+</section>
+
+<section class="wrap">
+  <h2>Side by side</h2>
+  <p class="text">Every method gets the same real handwriting and the same target text. Red boxes, taken from the paper, mark blurry or wrong characters.</p>
+  <div class="comps">
+      <figure class="comp">
+        <figcaption>English (IAM)</figcaption>
+        <div class="r ref"><p>Real</p><img src="img/ref-fox.png" width="514" height="39" alt="Real handwriting: his behaviour was not only boorish" style="width:83.4%"></div>
+        <div class="r"><p>HiGAN</p><img src="img/fox-higan.png" width="616" height="52" alt="HiGAN: The quick brown fox jumps over the lazy dog"></div>
+        <div class="r"><p>HiGAN+</p><img src="img/fox-higanplus.png" width="616" height="52" alt="HiGAN+: The quick brown fox jumps over the lazy dog"></div>
+        <div class="r"><p>HWT</p><img src="img/fox-hwt.png" width="616" height="52" alt="HWT: The quick brown fox jumps over the lazy dog"></div>
+        <div class="r"><p>VATr</p><img src="img/fox-vatr.png" width="616" height="52" alt="VATr: The quick brown fox jumps over the lazy dog"></div>
+        <div class="r me"><p>FW-GAN</p><img src="img/fox-fwgan.png" width="616" height="52" alt="FW-GAN: The quick brown fox jumps over the lazy dog"></div>
+      </figure>
+      <figure class="comp">
+        <figcaption>Vietnamese (HANDS-VNOnDB)</figcaption>
+        <div class="r ref"><p>Real</p><img src="img/ref-tien.png" width="536" height="54" alt="Real handwriting: phóng sự điều tra rừng vẫn" style="width:97.5%"></div>
+        <div class="r"><p>HiGAN</p><img src="img/tien-higan.png" width="550" height="72" alt="HiGAN: Tiên học lễ hậu học văn"></div>
+        <div class="r"><p>HWT</p><img src="img/tien-hwt.png" width="550" height="64" alt="HWT: Tiên học lễ hậu học văn"></div>
+        <div class="r"><p>VATr</p><img src="img/tien-vatr.png" width="550" height="90" alt="VATr: Tiên học lễ hậu học văn"></div>
+        <div class="r me"><p>FW-GAN</p><img src="img/tien-fwgan.png" width="550" height="64" alt="FW-GAN: Tiên học lễ hậu học văn"></div>
+      </figure>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>Rewriting real words</h2>
+  <p class="text">Here each method sees a real word and has to write the same word in the same style.</p>
+  <figure class="comp copy">
+    <div class="scroll" tabindex="0" role="region" aria-label="Rewritten words, scrolls sideways on small screens">
+      <div>
+        <div class="r"><p>Real word</p><img src="img/copy-real.png" width="1316" height="60" alt="Real word: white, probably, Forrest, capable, nonsense, attention, common"></div>
+        <div class="r"><p>HiGAN</p><img src="img/copy-higan.png" width="1316" height="54" alt="HiGAN: white, probably, Forrest, capable, nonsense, attention, common"></div>
+        <div class="r"><p>HiGAN+</p><img src="img/copy-higanplus.png" width="1316" height="62" alt="HiGAN+: white, probably, Forrest, capable, nonsense, attention, common"></div>
+        <div class="r"><p>HWT</p><img src="img/copy-hwt.png" width="1316" height="52" alt="HWT: white, probably, Forrest, capable, nonsense, attention, common"></div>
+        <div class="r"><p>VATr</p><img src="img/copy-vatr.png" width="1316" height="60" alt="VATr: white, probably, Forrest, capable, nonsense, attention, common"></div>
+        <div class="r me"><p>FW-GAN</p><img src="img/copy-fwgan.png" width="1316" height="52" alt="FW-GAN: white, probably, Forrest, capable, nonsense, attention, common"></div>
+      </div>
+    </div>
+  </figure>
+</section>
+
+<section class="wrap">
+  <h2>Results</h2>
+  <div class="scroll tbl" tabindex="0" role="region" aria-label="Results table, scrolls sideways on small screens">
+    <table>
+      <thead>
+        <tr><td></td><th colspan="3" scope="colgroup" class="group">Image quality (FID)</th><th scope="col">Recognition</th><th scope="col">Model size</th></tr>
+        <tr class="sub"><th scope="col">Method</th><th scope="col">IAM</th><th scope="col" class="wide">IAM, new words and writers</th><th scope="col">HANDS-VNOnDB</th><th scope="col">WER on IAM</th><th scope="col">MB</th></tr>
+      </thead>
+      <tbody>
+        <tr class="ours"><th scope="row">FW-GAN</th><td><b>6.53</b></td><td><b>28.80</b></td><td><b>5.61</b></td><td><b>28.18</b></td><td>53.0</td></tr>
+        <tr><th scope="row">VATr</th><td>13.58</td><td>29.50</td><td>23.88</td><td>29.65</td><td>155.7</td></tr>
+        <tr><th scope="row">HWT</th><td>13.62</td><td>29.68</td><td>9.85</td><td>29.71</td><td>131.3</td></tr>
+        <tr><th scope="row">HiGAN+</th><td>16.11</td><td>37.75</td><td></td><td>29.65</td><td><b>21.7</b></td></tr>
+        <tr><th scope="row">HiGAN</th><td>17.09</td><td>41.35</td><td>11.26</td><td>29.28</td><td>59.1</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="cap">Lower is better in every column, and bold marks the lowest. The empty cell was not measured in the paper. WER is the word error rate of a recognizer trained on 5,000 real images plus 25,000 generated ones; with the real images alone it is 32.81.</p>
+  <h3 class="mid">What each part adds</h3>
+  <div class="scroll tbl small" tabindex="0" role="region" aria-label="Ablation table">
+    <table>
+      <thead>
+        <tr class="sub one"><th scope="col">Model</th><th scope="col">FID</th><th scope="col">CER</th><th scope="col">WER</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">BigGAN generator only</th><td>15.94</td><td>10.57</td><td>29.34</td></tr>
+        <tr><th scope="row">+ Frequency Distribution Loss</th><td>10.20</td><td>10.74</td><td>29.05</td></tr>
+        <tr><th scope="row">+ Wave-MLP generator</th><td>6.89</td><td>10.32</td><td>28.81</td></tr>
+        <tr class="ours"><th scope="row">+ high-frequency discriminator</th><td><b>6.53</b></td><td><b>10.23</b></td><td><b>28.18</b></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="cap">Each row adds one part to the row above, on IAM. CER is the character error rate.</p>
+</section>
+
+<section class="wrap">
+  <h2>Limits</h2>
+  <ul class="text limits">
+    <li>With new words and new writers together, the lead is small: an FID of 28.80 against 29.50 for VATr.</li>
+    <li>HiGAN+ is a smaller model, at 21.7 MB against 53.0 MB.</li>
+    <li>On its own, the Frequency Distribution Loss improves image quality but raises the character error rate slightly, from 10.57 to 10.74.</li>
+  </ul>
+</section>
+
+<section class="wrap cite" id="cite">
+  <h2>Cite this paper</h2>
+  <p class="text">Tong Dang Khoa, H., Hoai Nam, D., &amp; Nguyen Le Duy, V. (2026). FW-GAN: Frequency-driven handwriting synthesis with wave-modulated MLP generator. <em>Expert Systems with Applications</em>, <em>299</em>, Article 130175. <a href="https://doi.org/10.1016/j.eswa.2025.130175">https://doi.org/10.1016/j.eswa.2025.130175</a></p>
+  <div class="bib">
+    <pre id="bib" tabindex="0">@article{TONGDANGKHOA2026130175,
+  title   = {{FW-GAN}: Frequency-driven handwriting synthesis
+             with wave-modulated {MLP} generator},
+  author  = {Huynh {Tong Dang Khoa} and Dang {Hoai Nam} and Vo {Nguyen Le Duy}},
+  journal = {Expert Systems with Applications},
+  volume  = {299},
+  pages   = {130175},
+  year    = {2026},
+  doi     = {10.1016/j.eswa.2025.130175}
+}</pre>
+    <p><button type="button" id="copy">Copy BibTeX</button><span id="copied" role="status"></span></p>
+  </div>
+</section>
+
+</main>
+
+<footer class="wrap">
+  <p>The code is partially based on <a href="https://github.com/ganji15/HiGAN">HiGAN</a> and is released under the MIT License.</p>
+</footer>
+
+<script>
+document.getElementById('copy').addEventListener('click', function () {
+  var bib = document.getElementById('bib'), out = document.getElementById('copied');
+  function select() {
+    getSelection().selectAllChildren(bib);
+    out.textContent = 'Selected. Press Ctrl+C or Cmd+C to copy.';
+  }
+  if (!navigator.clipboard) return select();
+  navigator.clipboard.writeText(bib.textContent).then(function () { out.textContent = 'BibTeX copied'; }, select);
+});
+</script>
+</body>
+</html>
